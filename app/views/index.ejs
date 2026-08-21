@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista 1 Exercício 3</title>
+</head>
+<body>
+
+    <form action="/classificar" method="post">
+
+        <label for="salario">Digite seu salário:</label> <br>
+        <input type="text" name="salario" id="salario" value="<%= valores.salario %>"> <br>
+        <button type="submit">Classificar</button>
+
+    </form>
+    
+    <hr>
+
+    <% if(retorno) { %>
+        <div>
+            <p><strong>Salário antes do reajuste:</strong> R$ <%= retorno.salarioAntes %></p>
+            <p><strong>Percentual de aumento:</strong> <%= retorno.percentual %>%</p>
+            <p><strong>Valor do aumento:</strong> R$ <%= retorno.valorAumento %></p>
+            <h2>Novo salário: R$ <%= retorno.novoSalario %></h2>
+        </div>
+    <% } else { %>
+        <h2>Aguardando dados para calculo...</h2>
+    <% } %>
+
+</body>
+</html>
